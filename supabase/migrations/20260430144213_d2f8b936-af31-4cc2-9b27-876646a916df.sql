@@ -1,0 +1,2 @@
+ALTER TABLE public.products ADD COLUMN IF NOT EXISTS is_hot_sale boolean NOT NULL DEFAULT false;
+CREATE INDEX IF NOT EXISTS idx_products_hot_sale ON public.products(is_hot_sale) WHERE is_hot_sale = true;
